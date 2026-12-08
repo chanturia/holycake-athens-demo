@@ -35,7 +35,7 @@ def header(slug):
         links.append(f'<a href="{page}.html"{current}>{label}</a>')
     return f'''<a href="#main" class="skip">Στο περιεχόμενο</a>
 <header class="rail">
-  <a class="brand" href="index.html" aria-label="HolyCake Athens · Αρχική"><img src="assets/holycake-logo.jpg" width="145" height="145" alt="HolyCake Athens"><span class="mobile-brand" aria-hidden="true">HolyCake Athens</span></a>
+  <a class="brand" href="index.html" aria-label="HolyCake Athens · Αρχική"><img src="assets/holycake-seal.svg" width="145" height="145" alt="HolyCake Athens"><span class="mobile-brand" aria-hidden="true">HolyCake Athens</span></a>
   <button type="button" id="menu-button" class="menu-button" aria-label="Άνοιγμα μενού" aria-controls="main-nav" aria-expanded="false"><span class="menu-icon" aria-hidden="true">☰</span> Μενού</button>
   <nav id="main-nav" aria-label="Κύρια πλοήγηση">{''.join(links)}</nav>
   <p class="rail-address"><a href="contact.html"><strong>Λ. Γέρακα 93</strong><span>Γέρακας</span></a></p>
@@ -63,7 +63,7 @@ def page(slug,title,description,body):
   <meta property="og:description" content="{escape(description)}">
   <meta property="og:locale" content="el_GR">
   <title>{escape(title)}</title>
-  <link rel="icon" href="assets/holycake-logo.jpg" type="image/jpeg">
+  <link rel="icon" href="assets/holycake-seal.svg" type="image/svg+xml">
   {preload}
   <link rel="stylesheet" href="assets/style.css">
   <script defer src="assets/site.js"></script>
@@ -100,11 +100,11 @@ def render():
     <p class="lead">Η γιορτή ξεκινά με την τούρτα.<br> Ποιο σχέδιο θα διάλεγες;</p>
     {a_button("designs.html","Δες τα σχέδια")}
   </div>
-  <figure class="hero-art"><img src="assets/orchids.webp" width="600" height="669" fetchpriority="high" alt="{CAKES[0][2]}"><figcaption><a href="{social_post(CAKES[0])}">Ροζ ορχιδέες · HolyCake Athens</a></figcaption></figure>
+  <figure class="hero-art"><img src="assets/orchids-hero.webp" width="780" height="780" fetchpriority="high" alt="{CAKES[0][2]}"><figcaption><a href="{social_post(CAKES[0])}">Ροζ ορχιδέες · HolyCake Athens</a></figcaption></figure>
 </section>
 <section class="steps"><h2>Το δικό σου αίτημα</h2><p>Για να σου δώσει τιμή και διαθεσιμότητα, το εργαστήριο χρειάζεται τρία στοιχεία.</p>
   <ol><li>Διάλεξε σχέδιο</li><li>Όρισε ημερομηνία παραλαβής</li><li>Δήλωσε μερίδες</li></ol></section>
-<section class="collection"><div class="section-top"><h2>Ιδέες για τη γιορτή σου</h2><a class="text-link" href="designs.html">Όλα τα σχέδια {ARROW}</a></div>
+<section class="collection"><div class="section-top"><h2>Ιδέες για τη γιορτή σου</h2><a class="text-link collection-link" href="designs.html"><span>Όλα τα σχέδια</span> {ARROW}</a></div>
   <div class="grid">{''.join(preview(c) for c in CAKES[1:4])}</div></section>''')
     options="".join(f'<option value="cake-{c[0]}">{c[1]}</option>' for c in CAKES)
     page("designs","Σχέδια τούρτας · HolyCake Athens","Δες τούρτες του HolyCake Athens, κράτησε τον σύνδεσμο ενός σχεδίου και δοκίμασε το αίτημα για παραλαβή.",f'''
