@@ -55,10 +55,10 @@ def page(slug,title,description,body):
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HolyCake Athens · Μια ευχή">
   <meta property="og:url" content="https://chanturia.github.io/holycake-athens-demo/{slug}.html">
-  <meta property="og:image" content="https://chanturia.github.io/holycake-athens-demo/assets/wish-900.webp">
-  <meta property="og:image:alt" content="Ροζ τούρτα με κερί, ενδεικτική εικόνα του demo HolyCake Athens.">
-  <meta property="og:image:width" content="900">
-  <meta property="og:image:height" content="900">
+  <meta property="og:image" content="https://chanturia.github.io/holycake-athens-demo/assets/orchids.webp">
+  <meta property="og:image:alt" content="{CAKES[0][2]}">
+  <meta property="og:image:width" content="600">
+  <meta property="og:image:height" content="669">
   <meta property="og:title" content="{escape(title)}">
   <meta property="og:description" content="{escape(description)}">
   <meta property="og:locale" content="el_GR">
@@ -100,12 +100,12 @@ def render():
     <p class="lead">Η γιορτή ξεκινά με την τούρτα.<br> Ποιο σχέδιο θα διάλεγες;</p>
     {a_button("designs.html","Δες τα σχέδια")}
   </div>
-  <figure class="hero-art"><img src="assets/wish-900.webp" srcset="assets/wish-480.webp 480w, assets/wish-900.webp 900w" sizes="(max-width:640px) 76vw, (max-width:830px) 42vw, 37vw" width="900" height="900" fetchpriority="high" alt="Ροζ τούρτα με αναμμένο κερί και κορδέλες στο χρώμα της μέντας."><figcaption>Ενδεικτική εικόνα του demo</figcaption></figure>
+  <figure class="hero-art"><img src="assets/orchids.webp" width="600" height="669" fetchpriority="high" alt="{CAKES[0][2]}"><figcaption><a href="{social_post(CAKES[0])}">Ροζ ορχιδέες · HolyCake Athens</a></figcaption></figure>
 </section>
 <section class="steps"><h2>Το δικό σου αίτημα</h2><p>Για να σου δώσει τιμή και διαθεσιμότητα, το εργαστήριο χρειάζεται τρία στοιχεία.</p>
   <ol><li>Διάλεξε σχέδιο</li><li>Όρισε ημερομηνία παραλαβής</li><li>Δήλωσε μερίδες</li></ol></section>
 <section class="collection"><div class="section-top"><h2>Ιδέες για τη γιορτή σου</h2><a class="text-link" href="designs.html">Όλα τα σχέδια {ARROW}</a></div>
-  <div class="grid">{''.join(preview(c) for c in CAKES[:3])}</div></section>''')
+  <div class="grid">{''.join(preview(c) for c in CAKES[1:4])}</div></section>''')
     options="".join(f'<option value="cake-{c[0]}">{c[1]}</option>' for c in CAKES)
     page("designs","Σχέδια τούρτας · HolyCake Athens","Δες τούρτες του HolyCake Athens, κράτησε τον σύνδεσμο ενός σχεδίου και δοκίμασε το αίτημα για παραλαβή.",f'''
 <header class="page-head"><h1>Διάλεξε σχέδιο</h1><p>Βρες την τούρτα που σου αρέσει και συμπλήρωσε πότε τη θέλεις και για πόσα άτομα.</p></header>

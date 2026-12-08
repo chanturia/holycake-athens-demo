@@ -75,7 +75,7 @@ main { min-height: 70vh; }
 .hero .button { min-width: clamp(180px,16.3vw,261px); justify-content: space-between; font-size: clamp(1rem,1.3vw,1.32rem); }
 .hero-art { position: relative; display: grid; place-items: center; aspect-ratio: 1; margin: 0; }
 .hero-art::before { content: ""; position: absolute; inset: -1% 0 1.6%; border-radius: 50%; border: 2px solid white; pointer-events: none; }
-.hero-art img { width: 90%; height: 90%; border-radius: 50%; object-fit: cover; }
+.hero-art img { width: 90%; height: 90%; border-radius: 50%; object-fit: cover; object-position: 50% 30%; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-art::before { animation: halo-in 720ms var(--ease) both; }
   .hero-art img { animation: portrait-in 600ms var(--ease) both; }
