@@ -1,6 +1,7 @@
 """Generate the four Greek pages from a shared layout. The assets live under docs/assets."""
 from pathlib import Path
 from html import escape
+from typing import NamedTuple
 
 SITE = Path(__file__).resolve().parent / "docs"
 IG = "https://www.instagram.com/holycake_athens/"
@@ -9,27 +10,51 @@ MAP = "https://www.google.com/maps/search/?api=1&amp;query=HolyCake+Athens+%CE%9
 ANALYTICS = """<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "725f705bd67242419c5879c12c31735f"}'></script><!-- End Cloudflare Web Analytics -->"""
 ARROW = '<span class="arrow" aria-hidden="true">→</span>'
 PAGES = {"index":"Αρχική","designs":"Τα σχέδια","about":"Το εργαστήριο","contact":"Επικοινωνία"}
-CAKES = [
-    ("orchids","Ροζ ορχιδέες","Λευκή τούρτα με ροζ ορχιδέες και χρυσό αριθμό 18.","1153399377435664"),
-    ("pearls","Καρδιά με πέρλες","Τούρτα καρδιά με λευκές πέρλες και τριαντάφυλλα.","1151524890956446"),
-    ("duo","Το γλυκό δίδυμο","Δύο μικρές τούρτες με χαμογελαστά πρόσωπα σε ροζ και λευκό.","1155457347229867"),
-    ("melomakarono","Τούρτα μελομακάρονο","Στρώσεις κέικ με ροζέτες κρέμας και ένα μελομακάρονο στο κέντρο.","1158736826901919"),
-    ("hearts","Δύο καρδιές","Διώροφη λευκή τούρτα με δύο καρδιές και περίγραμμα από κορνέ.","1154386847336917"),
-    ("cookies","Μπισκοτένια παρέα","Δύο φιγούρες από στρογγυλά μπισκότα πάνω σε λευκή τούρτα.","1149033537872248"),
+class Cake(NamedTuple):
+    slug: str
+    name: str
+    alt: str
+    url: str
+    width: int
+    height: int
+
+
+INSTAGRAM_CAKES = [
+    Cake("petaloudes", "Ροζ πεταλούδες", "Ροζ τούρτα με πεταλούδες σε ροζ και λιλά, λουλούδια και χρυσές λεπτομέρειες.", "https://www.instagram.com/holycake_athens/p/Df1QmSSujTA/", 720, 781),
+    Cake("cherries", "Κεράσια και καρδούλες", "Ψηλή ροζ τούρτα με κόκκινα κεράσια στην κορυφή και μικρές κόκκινες καρδιές στο πλάι.", "https://www.instagram.com/holycake_athens/p/Dfy0mCyuEH9/", 720, 924),
+    Cake("world", "Ο γύρος του κόσμου", "Τούρτα με σημαίες γύρω από τη βάση, υδρόγειο σφαίρα και τον αριθμό 14 στην κορυφή.", "https://www.instagram.com/holycake_athens/p/DflzhcXulH1/", 720, 850),
+    Cake("construction", "Στο εργοτάξιο", "Λευκή τούρτα με κίτρινο φορτωτή, κράνος και μικρά γκρι χαλίκια.", "https://www.instagram.com/holycake_athens/p/DfjQw0rOFeQ/", 720, 936),
+    Cake("ducklings", "Παπάκια στη λιμνούλα", "Κίτρινα παπάκια γύρω από μια γαλάζια λιμνούλα πάνω σε ροζ τούρτα.", "https://www.instagram.com/holycake_athens/p/De0xfZrOMAO/", 720, 932),
+    Cake("headphones", "Μουσική και ακουστικά", "Μαύρη τούρτα με μεγάλα ακουστικά στην κορυφή και λευκά σχέδια στα πλαϊνά.", "https://www.instagram.com/holycake_athens/p/DevpCXwu6Xc/", 720, 936),
+    Cake("blue-wave", "Γαλάζιο κύμα", "Ιβουάρ τούρτα με γαλάζιο κύμα, λευκές πέρλες και ισπανική επιγραφή.", "https://www.instagram.com/holycake_athens/p/DfeRUqEuIQc/", 720, 924),
+    Cake("jungle", "Λιονταράκι στη ζούγκλα", "Δύο όψεις λευκής τούρτας με λιονταράκι, πράσινα φύλλα και ξύλινη πινακίδα.", "https://www.instagram.com/holycake_athens/p/De_SNDrOUDl/", 720, 480),
+    Cake("pink-hearts", "Καρδούλες σε κρεμ", "Κρεμ τούρτα με ροζ καρδούλες, ροζ γράμματα και περίγραμμα από κορνέ.", "https://www.instagram.com/holycake_athens/p/Dfq9jqjOCfZ/", 720, 909),
+    Cake("runner", "Αγώνας δρόμου", "Τούρτα με μπλε φιγούρα δρομέα, χρυσό μετάλλιο με κορδέλα και πινακίδες πόλεων.", "https://www.instagram.com/holycake_athens/p/DfguJf4uxx8/", 720, 780),
+    Cake("flowers-candles", "Λουλούδια και κεράκια", "Τετράγωνη τούρτα σε κεραμιδί χρώμα με λεπτά κλαδάκια λουλουδιών και αναμμένα κεράκια.", "https://www.instagram.com/holycake_athens/p/DfOvzseuDRe/", 720, 900),
+    Cake("ombre", "Πεταλούδα σε ροζ ομπρέ", "Στρογγυλή τούρτα με αποχρώσεις από μπορντό έως απαλό ροζ και μία πεταλούδα στην κορυφή.", "https://www.instagram.com/holycake_athens/p/DfEYRNfuJl1/", 720, 838),
+    Cake("dentist", "Στο οδοντιατρείο", "Λευκή τούρτα με οδοντιατρικό καθρεφτάκι, μάσκα και τιρκουάζ στολή.", "https://www.instagram.com/holycake_athens/p/De8qI_ROFsv/", 720, 900),
+    Cake("daddy", "Για τον μπαμπά", "Λευκή τούρτα με κίτρινα αστεράκια, ένα μπουκάλι και ένα μπιμπερό που τσουγκρίζουν.", "https://www.instagram.com/holycake_athens/p/De6Cvr6O8xY/", 720, 936),
+    Cake("bows", "Ροζ φιόγκοι", "Ορθογώνια τούρτα σε απαλό κίτρινο με ροζ φιόγκους και ροζ περίγραμμα στη βάση.", "https://www.instagram.com/holycake_athens/p/DetD_MHu5cC/", 720, 528),
+    Cake("eight", "Πολύχρωμο οκτώ", "Τούρτα σε σχήμα οκτώ με ροζέτες κρέμας και πολύχρωμα διακοσμητικά.", "https://www.instagram.com/holycake_athens/p/DelUTtyo1iY/", 720, 936),
 ]
-PHOTO_SIZE = {"orchids":(600,669), "pearls":(601,640), "duo":(837,600),
-             "melomakarono":(600,757), "hearts":(600,757), "cookies":(600,790)}
+FACEBOOK_CAKES = [
+    Cake("orchids", "Ροζ ορχιδέες", "Λευκή τούρτα με ροζ ορχιδέες και χρυσό αριθμό 18.", "https://www.facebook.com/100082968380462/posts/1153399377435664/", 600, 669),
+    Cake("pearls", "Καρδιά με πέρλες", "Τούρτα καρδιά με λευκές πέρλες και τριαντάφυλλα.", "https://www.facebook.com/100082968380462/posts/1151524890956446/", 601, 640),
+    Cake("duo", "Το γλυκό δίδυμο", "Δύο μικρές τούρτες με χαμογελαστά πρόσωπα σε ροζ και λευκό.", "https://www.facebook.com/100082968380462/posts/1155457347229867/", 837, 600),
+    Cake("melomakarono", "Τούρτα μελομακάρονο", "Στρώσεις κέικ με ροζέτες κρέμας και ένα μελομακάρονο στο κέντρο.", "https://www.facebook.com/100082968380462/posts/1158736826901919/", 600, 757),
+    Cake("hearts", "Δύο καρδιές", "Διώροφη λευκή τούρτα με δύο καρδιές και περίγραμμα από κορνέ.", "https://www.facebook.com/100082968380462/posts/1154386847336917/", 600, 757),
+    Cake("cookies", "Μπισκοτένια παρέα", "Δύο φιγούρες από στρογγυλά μπισκότα πάνω σε λευκή τούρτα.", "https://www.facebook.com/100082968380462/posts/1149033537872248/", 600, 790),
+]
+GALLERY = INSTAGRAM_CAKES + FACEBOOK_CAKES
+HERO_CAKE = FACEBOOK_CAKES[0]
+HOME_PREVIEWS = FACEBOOK_CAKES[1:4]
 
 def a_button(href,label):
     return f'<a class="button" href="{href}">{label} {ARROW}</a>'
 
 def photo(cake,loading="lazy",sizes="(max-width:640px) 44vw, (max-width:830px) 28vw, 23vw"):
-    slug,_,alt,_=cake
-    width,height=PHOTO_SIZE[slug]
+    slug,alt,width,height=cake.slug,cake.alt,cake.width,cake.height
     return f'<img src="assets/{slug}.webp" srcset="assets/{slug}-384.webp 384w, assets/{slug}.webp {width}w" sizes="{sizes}" width="{width}" height="{height}" loading="{loading}" decoding="async" alt="{escape(alt)}">'
-
-def social_post(cake):
-    return f"https://www.facebook.com/100082968380462/posts/{cake[3]}/"
 
 def header(slug):
     links=[]
@@ -62,7 +87,7 @@ def page(slug,title,description,body):
   <meta property="og:site_name" content="HolyCake Athens · Μια ευχή">
   <meta property="og:url" content="https://chanturia.github.io/holycake-athens-demo/{slug}.html">
   <meta property="og:image" content="https://chanturia.github.io/holycake-athens-demo/assets/orchids.webp">
-  <meta property="og:image:alt" content="{CAKES[0][2]}">
+  <meta property="og:image:alt" content="{HERO_CAKE.alt}">
   <meta property="og:image:width" content="600">
   <meta property="og:image:height" content="669">
   <meta property="og:title" content="{escape(title)}">
@@ -86,15 +111,16 @@ def page(slug,title,description,body):
     (SITE/(slug+'.html')).write_text(content,encoding="utf-8")
 
 def preview(cake):
-    return f'<a class="preview-card" href="designs.html#cake-{cake[0]}"><span class="photo">{photo(cake)}</span><span class="caption">{cake[1]} {ARROW}</span></a>'
+    return f'<a class="preview-card" href="designs.html#cake-{cake.slug}"><span class="photo">{photo(cake)}</span><span class="caption">{cake.name} {ARROW}</span></a>'
 
 def gallery_card(cake,loading):
-    slug,name,_,_=cake
+    slug,name=cake.slug,cake.name
+    platform="Instagram" if cake.url.startswith("https://www.instagram.com/") else "Facebook"
     return f'''<article class="design-card" id="cake-{slug}">
   <a class="pick" href="#cake-{slug}" aria-labelledby="name-{slug} action-{slug}"><span class="photo">{photo(cake,loading,"(max-width:640px) 44vw, (max-width:830px) 26vw, 22vw")}</span>
     <span class="caption"><span class="cake-name" id="name-{slug}">{name}</span><span class="selection-mark" aria-hidden="true"></span></span>
     <span class="choice-note" id="action-{slug}">Επιλογή σχεδίου</span></a>
-  <a class="original-post" href="{social_post(cake)}" aria-label="Η ανάρτηση για το σχέδιο {name} στο Facebook">Η ανάρτηση ↗</a>
+  <a class="original-post" href="{cake.url}" aria-label="Η ανάρτηση για το σχέδιο {name} στο {platform}">Η ανάρτηση στο {platform}&nbsp;↗</a>
 </article>'''
 
 def render():
@@ -106,17 +132,17 @@ def render():
     <p class="lead">Η γιορτή ξεκινά με την τούρτα.<br> Ποιο σχέδιο θα διάλεγες;</p>
     {a_button("designs.html","Δες τα σχέδια")}
   </div>
-  <figure class="hero-art"><img src="assets/orchids-hero.webp" srcset="assets/orchids-hero-416.webp 416w, assets/orchids-hero-640.webp 640w, assets/orchids-hero.webp 780w" sizes="(max-width:640px) min(74vw,310px), (max-width:830px) 42vw, 36vw" width="780" height="780" fetchpriority="high" alt="{CAKES[0][2]}"><figcaption><a href="{social_post(CAKES[0])}">Ροζ ορχιδέες · HolyCake Athens</a></figcaption></figure>
+  <figure class="hero-art"><img src="assets/orchids-hero.webp" srcset="assets/orchids-hero-416.webp 416w, assets/orchids-hero-640.webp 640w, assets/orchids-hero.webp 780w" sizes="(max-width:640px) min(74vw,310px), (max-width:830px) 42vw, 36vw" width="780" height="780" fetchpriority="high" alt="{HERO_CAKE.alt}"><figcaption><a href="{HERO_CAKE.url}">Ροζ ορχιδέες · HolyCake Athens</a></figcaption></figure>
 </section>
 <section class="steps"><h2>Το δικό σου αίτημα</h2><p>Για να σου δώσει τιμή και διαθεσιμότητα, το εργαστήριο χρειάζεται τρία στοιχεία.</p>
   <ol><li>Διάλεξε σχέδιο</li><li>Όρισε ημερομηνία παραλαβής</li><li>Δήλωσε μερίδες</li></ol></section>
 <section class="collection"><div class="section-top"><h2>Ιδέες για τη γιορτή σου</h2><a class="text-link collection-link" href="designs.html"><span>Όλα τα σχέδια</span> {ARROW}</a></div>
-  <div class="grid">{''.join(preview(c) for c in CAKES[1:4])}</div></section>''')
-    options="".join(f'<option value="cake-{c[0]}">{c[1]}</option>' for c in CAKES)
+  <div class="grid">{''.join(preview(c) for c in HOME_PREVIEWS)}</div></section>''')
+    options="".join(f'<option value="cake-{c.slug}">{c.name}</option>' for c in GALLERY)
     page("designs","Σχέδια τούρτας · HolyCake Athens","Δες τούρτες του HolyCake Athens, κράτησε τον σύνδεσμο ενός σχεδίου και δοκίμασε το αίτημα για παραλαβή.",f'''
 <header class="page-head"><h1>Διάλεξε σχέδιο</h1><p>Βρες την τούρτα που σου αρέσει και συμπλήρωσε πότε τη θέλεις και για πόσα άτομα.</p></header>
-<div class="designs-layout"><section aria-label="Κατάλογος σχεδίων"><div class="design-grid">{''.join(gallery_card(c,"eager" if i<4 else "lazy") for i,c in enumerate(CAKES))}</div>
-  <p class="origin">Φωτογραφίες από τις δημόσιες αναρτήσεις του <a href="{FB}">HolyCake Athens στο Facebook</a>.</p></section>
+<div class="designs-layout"><section aria-label="Κατάλογος σχεδίων"><div class="design-grid">{''.join(gallery_card(c,"eager" if i<4 else "lazy") for i,c in enumerate(GALLERY))}</div>
+  <p class="origin">Φωτογραφίες από τις δημόσιες αναρτήσεις του HolyCake Athens στο <a href="{IG}">Instagram</a> και στο <a href="{FB}">Facebook</a>.</p></section>
 <section class="request-panel" id="request-panel" aria-labelledby="request-title"><h2 id="request-title">Η τούρτα σου</h2>
   <p class="form-intro">Η τελική τιμή και η διαθεσιμότητα επιβεβαιώνονται από το εργαστήριο.</p>
   <form id="cake-form" method="dialog" novalidate autocomplete="off">
@@ -135,7 +161,7 @@ def render():
     <div id="cake-result" class="form-result" role="status"></div>
     <section id="message-draft" class="draft" aria-labelledby="draft-title" hidden>
       <h3 id="draft-title" tabindex="-1">Το μήνυμά σου</h3>
-      <div class="draft-copy"><p id="draft-text"></p><a id="draft-post" target="_blank" rel="noopener noreferrer">Φωτογραφία στο Facebook&nbsp;↗</a></div>
+      <div class="draft-copy"><p id="draft-text"></p><a id="draft-post" target="_blank" rel="noopener noreferrer">Φωτογραφία του σχεδίου&nbsp;↗</a></div>
       <div class="draft-actions"><button type="button" class="button" id="copy-message">Αντιγραφή μηνύματος</button>
       <a class="text-link" href="{IG}" target="_blank" rel="noopener noreferrer"><span>Άνοιγμα Instagram</span> <span class="arrow" aria-hidden="true">↗</span></a></div>
       <p class="draft-help">Αντίγραψε το κείμενο και επικόλλησέ το σε μήνυμα προς το @holycake_athens.</p>
@@ -145,7 +171,7 @@ def render():
   </form></section></div>''')
     page("about","Το εργαστήριο στον Γέρακα · HolyCake Athens","Το HolyCake Athens στη Λεωφόρο Γέρακα 93 δημιουργεί θεματικές τούρτες και κεράσματα για γιορτές.",f'''
 <section class="story"><div><h1>Το εργαστήριο</h1><p>Το HolyCake Athens είναι εργαστήριο ζαχαροπλαστικής στη Λεωφόρο Γέρακα 93. Εδώ φτιάχνονται θεματικές τούρτες κατά παραγγελία για γενέθλια, πάρτι, βαπτίσεις και γάμους.</p><a class="text-link" href="contact.html"><span>Πού θα μας βρεις</span> {ARROW}</a></div>
-  <figure><div class="photo">{photo(CAKES[0],"eager","(max-width:640px) min(90vw,400px), 34vw")}</div><figcaption class="story-credit"><a href="{social_post(CAKES[0])}">Ροζ ορχιδέες · HolyCake Athens</a></figcaption></figure></section>
+  <figure><div class="photo">{photo(HERO_CAKE,"eager","(max-width:640px) min(90vw,400px), 34vw")}</div><figcaption class="story-credit"><a href="{HERO_CAKE.url}">Ροζ ορχιδέες · HolyCake Athens</a></figcaption></figure></section>
 <section class="story-section"><div><h2>Από την τούρτα στα κεράσματα</h2><p>Στη συλλογή του εργαστηρίου συναντάς επίσης cupcakes, κέικ και μπισκότα βουτύρου. Στο Instagram θα βρεις φωτογραφίες από τις δημιουργίες του.</p><a class="text-link" href="{IG}"><span>Δες το HolyCake στο Instagram</span> {ARROW}</a></div>
   <div><h2>Ετοιμάζεις γιορτή;</h2><p>Ξεκίνα από ένα σχέδιο που σου αρέσει. Κράτησε τον σύνδεσμό του για να συζητήσεις με το εργαστήριο την ημερομηνία και τις μερίδες.</p>{a_button("designs.html","Δες τα σχέδια")}</div></section>''')
     page("contact","Επικοινωνία και πρόσβαση · HolyCake Athens","Τα στοιχεία του εργαστηρίου στη Λεωφόρο Γέρακα 93 και μια φόρμα για τοπική δοκιμή.",f'''
