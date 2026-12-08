@@ -17,13 +17,16 @@ CAKES = [
     ("hearts","Δύο καρδιές","Διώροφη λευκή τούρτα με δύο καρδιές και περίγραμμα από κορνέ.","1154386847336917"),
     ("cookies","Μπισκοτένια παρέα","Δύο φιγούρες από στρογγυλά μπισκότα πάνω σε λευκή τούρτα.","1149033537872248"),
 ]
+PHOTO_SIZE = {"orchids":(600,669), "pearls":(601,640), "duo":(837,600),
+             "melomakarono":(600,757), "hearts":(600,757), "cookies":(600,790)}
 
 def a_button(href,label):
     return f'<a class="button" href="{href}">{label} {ARROW}</a>'
 
-def photo(cake,loading="lazy"):
+def photo(cake,loading="lazy",sizes="(max-width:640px) 44vw, (max-width:830px) 28vw, 23vw"):
     slug,_,alt,_=cake
-    return f'<img src="assets/{slug}.webp" width="600" height="660" loading="{loading}" decoding="async" alt="{escape(alt)}">'
+    width,height=PHOTO_SIZE[slug]
+    return f'<img src="assets/{slug}.webp" srcset="assets/{slug}-384.webp 384w, assets/{slug}.webp {width}w" sizes="{sizes}" width="{width}" height="{height}" loading="{loading}" decoding="async" alt="{escape(alt)}">'
 
 def social_post(cake):
     return f"https://www.facebook.com/100082968380462/posts/{cake[3]}/"
@@ -36,13 +39,16 @@ def header(slug):
     return f'''<a href="#main" class="skip">Στο περιεχόμενο</a>
 <header class="rail">
   <a class="brand" href="index.html" aria-label="HolyCake Athens · Αρχική"><img src="assets/holycake-seal.svg" width="145" height="145" alt="HolyCake Athens"><span class="mobile-brand" aria-hidden="true">HolyCake Athens</span></a>
-  <button type="button" id="menu-button" class="menu-button" aria-label="Άνοιγμα μενού" aria-controls="main-nav" aria-expanded="false"><span class="menu-icon" aria-hidden="true">☰</span> Μενού</button>
-  <nav id="main-nav" aria-label="Κύρια πλοήγηση">{''.join(links)}</nav>
+  <nav class="desktop-nav" aria-label="Κύρια πλοήγηση">{''.join(links)}</nav>
+  <details class="mobile-nav"><summary id="menu-button" class="menu-button" aria-controls="main-nav"><span class="menu-icon" aria-hidden="true"></span> Μενού</summary>
+    <nav id="main-nav" aria-label="Κύρια πλοήγηση">{''.join(links)}</nav></details>
   <p class="rail-address"><a href="contact.html"><strong>Λ. Γέρακα 93</strong><span>Γέρακας</span></a></p>
 </header>'''
 
 def page(slug,title,description,body):
-    preload='<link rel="preload" href="assets/gfs-didot.ttf" as="font" type="font/ttf" crossorigin>'
+    preload='<link rel="preload" href="assets/gfs-didot.woff2" as="font" type="font/woff2" crossorigin>'
+    page_script={'designs':'request','contact':'contact'}.get(slug)
+    form_script=f'\n  <script defer src="assets/{page_script}.js"></script>' if page_script else ''
     content=f'''<!doctype html>
 <html lang="el">
 <head>
@@ -66,7 +72,7 @@ def page(slug,title,description,body):
   <link rel="icon" href="assets/holycake-seal.svg" type="image/svg+xml">
   {preload}
   <link rel="stylesheet" href="assets/style.css">
-  <script defer src="assets/site.js"></script>
+  <script defer src="assets/site.js"></script>{form_script}
 </head>
 <body>
 {header(slug)}
@@ -82,12 +88,12 @@ def page(slug,title,description,body):
 def preview(cake):
     return f'<a class="preview-card" href="designs.html#cake-{cake[0]}"><span class="photo">{photo(cake)}</span><span class="caption">{cake[1]} {ARROW}</span></a>'
 
-def gallery_card(cake):
+def gallery_card(cake,loading):
     slug,name,_,_=cake
     return f'''<article class="design-card" id="cake-{slug}">
-  <a class="pick" href="#request-panel" aria-label="Διάλεξε το σχέδιο — {name}"><span class="photo">{photo(cake)}</span>
-    <span class="caption"><span class="cake-name">{name}</span><span class="selection-mark" aria-hidden="true"></span></span>
-    <span class="choice-note">Επιλογή σχεδίου</span></a>
+  <a class="pick" href="#cake-{slug}" aria-labelledby="name-{slug} action-{slug}"><span class="photo">{photo(cake,loading,"(max-width:640px) 44vw, (max-width:830px) 26vw, 22vw")}</span>
+    <span class="caption"><span class="cake-name" id="name-{slug}">{name}</span><span class="selection-mark" aria-hidden="true"></span></span>
+    <span class="choice-note" id="action-{slug}">Επιλογή σχεδίου</span></a>
   <a class="original-post" href="{social_post(cake)}" aria-label="Η ανάρτηση για το σχέδιο {name} στο Facebook">Η ανάρτηση ↗</a>
 </article>'''
 
@@ -100,7 +106,7 @@ def render():
     <p class="lead">Η γιορτή ξεκινά με την τούρτα.<br> Ποιο σχέδιο θα διάλεγες;</p>
     {a_button("designs.html","Δες τα σχέδια")}
   </div>
-  <figure class="hero-art"><img src="assets/orchids-hero.webp" width="780" height="780" fetchpriority="high" alt="{CAKES[0][2]}"><figcaption><a href="{social_post(CAKES[0])}">Ροζ ορχιδέες · HolyCake Athens</a></figcaption></figure>
+  <figure class="hero-art"><img src="assets/orchids-hero.webp" srcset="assets/orchids-hero-416.webp 416w, assets/orchids-hero-640.webp 640w, assets/orchids-hero.webp 780w" sizes="(max-width:640px) min(74vw,310px), (max-width:830px) 42vw, 36vw" width="780" height="780" fetchpriority="high" alt="{CAKES[0][2]}"><figcaption><a href="{social_post(CAKES[0])}">Ροζ ορχιδέες · HolyCake Athens</a></figcaption></figure>
 </section>
 <section class="steps"><h2>Το δικό σου αίτημα</h2><p>Για να σου δώσει τιμή και διαθεσιμότητα, το εργαστήριο χρειάζεται τρία στοιχεία.</p>
   <ol><li>Διάλεξε σχέδιο</li><li>Όρισε ημερομηνία παραλαβής</li><li>Δήλωσε μερίδες</li></ol></section>
@@ -109,35 +115,46 @@ def render():
     options="".join(f'<option value="cake-{c[0]}">{c[1]}</option>' for c in CAKES)
     page("designs","Σχέδια τούρτας · HolyCake Athens","Δες τούρτες του HolyCake Athens, κράτησε τον σύνδεσμο ενός σχεδίου και δοκίμασε το αίτημα για παραλαβή.",f'''
 <header class="page-head"><h1>Διάλεξε σχέδιο</h1><p>Βρες την τούρτα που σου αρέσει και συμπλήρωσε πότε τη θέλεις και για πόσα άτομα.</p></header>
-<div class="designs-layout"><section aria-label="Κατάλογος σχεδίων"><div class="design-grid">{''.join(gallery_card(c) for c in CAKES)}</div>
+<div class="designs-layout"><section aria-label="Κατάλογος σχεδίων"><div class="design-grid">{''.join(gallery_card(c,"eager" if i<4 else "lazy") for i,c in enumerate(CAKES))}</div>
   <p class="origin">Φωτογραφίες από τις δημόσιες αναρτήσεις του <a href="{FB}">HolyCake Athens στο Facebook</a>.</p></section>
 <section class="request-panel" id="request-panel" aria-labelledby="request-title"><h2 id="request-title">Η τούρτα σου</h2>
   <p class="form-intro">Η τελική τιμή και η διαθεσιμότητα επιβεβαιώνονται από το εργαστήριο.</p>
   <form id="cake-form" method="dialog" novalidate autocomplete="off">
     <fieldset class="fields" disabled><legend class="visually-hidden">Στοιχεία τούρτας · υποχρεωτικά πεδία</legend>
-      <label class="field" for="design">Σχέδιο<select id="design" required><option value="">Διάλεξε σχέδιο</option>{options}</select></label>
+      <label class="field" for="design">Σχέδιο<span class="selected-design"><span id="design-thumb" hidden></span><select id="design" required><option value="">Διάλεξε σχέδιο</option>{options}</select></span></label>
       <button id="share-design" type="button" class="share-action" disabled><span aria-hidden="true">↗</span> Αντιγραφή συνδέσμου σχεδίου</button>
       <p class="share-status" id="share-status" role="status"></p><input id="manual-share" class="manual-share" type="text" aria-label="Σύνδεσμος σχεδίου για αντιγραφή" readonly hidden>
-      <label class="field" for="pickup">Ημερομηνία παραλαβής<input id="pickup" type="date" required></label>
+      <label class="field" for="pickup">Ημερομηνία παραλαβής<input id="pickup" type="date" aria-describedby="date-format pickup-readback" required></label>
+      <p class="input-hint" id="date-format" hidden>Γράψε την ημερομηνία ως ΗΗ/ΜΜ/ΕΕΕΕ.</p>
+      <p class="input-hint" id="pickup-readback" aria-live="polite"></p>
       <label class="field" for="portions">Μερίδες<input id="portions" type="number" min="1" step="1" inputmode="numeric" placeholder="π.χ. 12" required></label>
     </fieldset>
-    <p class="notice">Δοκιμαστική φόρμα. Δεν στέλνει αίτημα στο κατάστημα και δεν αποθηκεύει στοιχεία.</p>
+    <p class="notice">Ετοίμασε το μήνυμα που θα στείλεις στο εργαστήριο. Η δοκιμή δεν στέλνει ούτε αποθηκεύει τα στοιχεία σου.</p>
     <button class="button" type="submit" disabled>Προεπισκόπηση αιτήματος {ARROW}</button>
     <noscript><p class="noscript">Για να δοκιμάσεις τη φόρμα, ενεργοποίησε τη JavaScript.</p></noscript>
     <div id="cake-result" class="form-result" role="status"></div>
+    <section id="message-draft" class="draft" aria-labelledby="draft-title" hidden>
+      <h3 id="draft-title" tabindex="-1">Το μήνυμά σου</h3>
+      <div class="draft-copy"><p id="draft-text"></p><a id="draft-post" target="_blank" rel="noopener noreferrer">Φωτογραφία στο Facebook&nbsp;↗</a></div>
+      <div class="draft-actions"><button type="button" class="button" id="copy-message">Αντιγραφή μηνύματος</button>
+      <a class="text-link" href="{IG}" target="_blank" rel="noopener noreferrer"><span>Άνοιγμα Instagram</span> <span class="arrow" aria-hidden="true">↗</span></a></div>
+      <p class="draft-help">Αντίγραψε το κείμενο και επικόλλησέ το σε μήνυμα προς το @holycake_athens.</p>
+      <p class="share-status" id="draft-status" role="status"></p>
+      <textarea class="manual-message" id="manual-message" aria-label="Πλήρες μήνυμα για αντιγραφή" rows="5" readonly hidden></textarea>
+    </section>
   </form></section></div>''')
     page("about","Το εργαστήριο στον Γέρακα · HolyCake Athens","Το HolyCake Athens στη Λεωφόρο Γέρακα 93 δημιουργεί θεματικές τούρτες και κεράσματα για γιορτές.",f'''
-<section class="story"><div><h1>Το εργαστήριο</h1><p>Το HolyCake Athens είναι εργαστήριο ζαχαροπλαστικής στη Λεωφόρο Γέρακα 93. Εδώ φτιάχνονται θεματικές τούρτες κατά παραγγελία για γενέθλια, πάρτι, βαπτίσεις και γάμους.</p><a class="text-link" href="contact.html">Πού θα μας βρεις {ARROW}</a></div>
-  <figure><div class="photo">{photo(CAKES[0],"eager")}</div><figcaption class="story-credit"><a href="{social_post(CAKES[0])}">Ροζ ορχιδέες · HolyCake Athens</a></figcaption></figure></section>
-<section class="story-section"><div><h2>Από την τούρτα στα κεράσματα</h2><p>Στη συλλογή του εργαστηρίου συναντάς επίσης cupcakes, κέικ και μπισκότα βουτύρου. Στο Instagram θα βρεις φωτογραφίες από τις δημιουργίες του.</p><a class="text-link" href="{IG}">Δες το HolyCake στο Instagram {ARROW}</a></div>
+<section class="story"><div><h1>Το εργαστήριο</h1><p>Το HolyCake Athens είναι εργαστήριο ζαχαροπλαστικής στη Λεωφόρο Γέρακα 93. Εδώ φτιάχνονται θεματικές τούρτες κατά παραγγελία για γενέθλια, πάρτι, βαπτίσεις και γάμους.</p><a class="text-link" href="contact.html"><span>Πού θα μας βρεις</span> {ARROW}</a></div>
+  <figure><div class="photo">{photo(CAKES[0],"eager","(max-width:640px) min(90vw,400px), 34vw")}</div><figcaption class="story-credit"><a href="{social_post(CAKES[0])}">Ροζ ορχιδέες · HolyCake Athens</a></figcaption></figure></section>
+<section class="story-section"><div><h2>Από την τούρτα στα κεράσματα</h2><p>Στη συλλογή του εργαστηρίου συναντάς επίσης cupcakes, κέικ και μπισκότα βουτύρου. Στο Instagram θα βρεις φωτογραφίες από τις δημιουργίες του.</p><a class="text-link" href="{IG}"><span>Δες το HolyCake στο Instagram</span> {ARROW}</a></div>
   <div><h2>Ετοιμάζεις γιορτή;</h2><p>Ξεκίνα από ένα σχέδιο που σου αρέσει. Κράτησε τον σύνδεσμό του για να συζητήσεις με το εργαστήριο την ημερομηνία και τις μερίδες.</p>{a_button("designs.html","Δες τα σχέδια")}</div></section>''')
     page("contact","Επικοινωνία και πρόσβαση · HolyCake Athens","Τα στοιχεία του εργαστηρίου στη Λεωφόρο Γέρακα 93 και μια φόρμα για τοπική δοκιμή.",f'''
-<header class="page-head"><h1>Επικοινωνία</h1><p>Για τιμή και διαθεσιμότητα, επικοινώνησε απευθείας με το εργαστήριο. Αν έχεις διαλέξει τούρτα, στείλε μαζί το σχέδιο, την ημερομηνία παραλαβής και τις μερίδες.</p></header>
-<div class="contact-layout sheet"><section class="contacts"><h2>Το εργαστήριο στον Γέρακα</h2>
-  <dl><div><dt>Διεύθυνση παραλαβής</dt><dd>Λεωφόρος Γέρακα 93, Γέρακας 153 44<br><a class="text-link" href="{MAP}">Οδηγίες πρόσβασης ↗</a></dd></div>
-  <div><dt>Τηλέφωνο</dt><dd><a href="tel:+302106617227">210 661 7227</a></dd></div>
-  <div><dt>Email εργαστηρίου</dt><dd><a href="mailto:holycake_athens@yahoo.com">holycake_athens@yahoo.com</a></dd></div>
+<header class="page-head contact-head"><div><h1>Επικοινωνία</h1><p>Για τιμή και διαθεσιμότητα, επικοινώνησε απευθείας με το εργαστήριο. Μπορείς να στείλεις το σχέδιο, την ημερομηνία παραλαβής και τις μερίδες με ένα μήνυμα.</p></div>
+  <section class="visit" aria-labelledby="visit-title"><h2 id="visit-title">Παραλαβή από τον Γέρακα</h2><address>Λεωφόρος Γέρακα 93<br>Γέρακας 153 44</address><a class="button" href="{MAP}">Οδηγίες πρόσβασης <span class="arrow" aria-hidden="true">↗</span></a></section></header>
+<div class="contact-layout sheet"><section class="contacts"><h2>Μίλησε με το εργαστήριο</h2>
+  <dl><div><dt>Τηλέφωνο</dt><dd><a class="phone" href="tel:+302106617227">210 661 7227</a></dd></div>
   <div><dt>Instagram</dt><dd><a href="{IG}">@holycake_athens</a></dd></div>
+  <div><dt>Email εργαστηρίου</dt><dd><a href="mailto:holycake_athens@yahoo.com">holycake_athens@yahoo.com</a></dd></div>
   <div><dt>Facebook</dt><dd><a href="{FB}">HolyCake Athens</a></dd></div></dl></section>
 <section class="message-panel" aria-labelledby="message-title"><h2 id="message-title">Δοκίμασε τη φόρμα επικοινωνίας</h2>
   <p class="notice">Αυτή η φόρμα είναι δοκιμαστική. Δεν στέλνει μήνυμα και δεν αποθηκεύει στοιχεία.</p>
